@@ -1,0 +1,42 @@
+<div class="block-ai-chat-container" id="ai-chat-{{uniqid}}">
+
+    <!-- HEADER -->
+    <div class="chat-header">
+        <div class="chat-title">
+            {{#str}}pluginname, block_ai_chat{{/str}}
+        </div>
+
+        <div class="chat-header-actions">
+            <button class="chat-max-toggle" type="button" aria-label="Maximizar chat" title="Maximizar chat">⛶</button>
+            <button class="chat-close" type="button" aria-label="Close chat">&times;</button>
+        </div>
+    </div>
+
+    <!-- HISTORIAL -->
+    <div class="block-ai-chat-history" id="history-{{uniqid}}"></div>
+
+    <!-- INPUT -->
+    <div class="block-ai-chat-input">
+        <textarea id="input-{{uniqid}}"placeholder="{{#str}}typemessage, block_ai_chat{{/str}}"></textarea>
+        <button id="send-{{uniqid}}">
+            {{#str}}send, block_ai_chat{{/str}}
+        </button>
+    </div>
+
+    {{#is_teacher}}
+        {{> block_ai_chat/teacher_tools }}
+    {{/is_teacher}}
+
+</div>
+
+{{#js}}
+require(['block_ai_chat/chat'], function(Chat) {
+    Chat.init({
+        uniqid: '{{uniqid}}',
+        endpoint: '{{{api_endpoint}}}',
+        courseid: {{courseid}},
+        contextid: {{contextid}},
+        sesskey: '{{sesskey}}'
+    });
+});
+{{/js}}
